@@ -82,6 +82,9 @@ func generateMarkdown(results []BenchmarkResult) {
 	fmt.Println("---")
 	fmt.Println("sidebar_position: 99")
 	fmt.Println("title: Benchmarks")
+	// Explicit description: without it Docusaurus derives one from the first line, and its
+	// emoji-shortcode stripping turns "Generated: <date> 15:34:35 UTC" into "Generated34:35 UTC".
+	fmt.Println("description: Benchmark results comparing Pedantigo with other Go validation libraries.")
 	fmt.Println("---")
 	fmt.Println()
 

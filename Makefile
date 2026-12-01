@@ -19,7 +19,7 @@ setup:
 # Force-refresh third_party/pedantigo to the latest ref without running
 # `go mod tidy` (so go.mod/go.sum are never mutated by a compile check).
 update-pedantigo:
-	SKIP_TIDY=1 ./setup.sh
+	bash scripts/update-pedantigo.sh
 
 # gofmt check on tracked Go files only (third_party/ and vendor/ are untracked
 # here, so they are naturally excluded).
