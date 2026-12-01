@@ -90,7 +90,7 @@ func generateMarkdown(results []BenchmarkResult) {
 	fmt.Println()
 	fmt.Printf("Generated: %s\n", time.Now().UTC().Format("2006-01-02 15:04:05 UTC"))
 	fmt.Println()
-	fmt.Println("If you're interested in diving deeper, check out our [benchmark repository](https://github.com/smrutAI/pedantigo-benchmarks).")
+	fmt.Println("If you're interested in diving deeper, check out our [benchmark repository](https://github.com/Pedantigo/pedantigo-benchmarks).")
 	fmt.Println()
 
 	// Print library notes

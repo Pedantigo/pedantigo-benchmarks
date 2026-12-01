@@ -1,0 +1,69 @@
+# Pre-commit hooks for pedantigo-benchmarks
+#
+# Purpose: catch compilation breakage early (e.g. a pedantigo API/import change
+# that no longer compiles against V2) before it is committed.
+#
+# Setup:
+#   brew install pre-commit   # or: pip install pre-commit
+#   pre-commit install
+#
+# Usage:
+#   pre-commit run --all-files
+#   pre-commit run benchmarks-check
+#
+# Skip temporarily:
+#   git commit --no-verify -m "message"
+#
+# Note: `make check` force-refreshes third_party/pedantigo to the latest V2
+# (a shallow git fetch), so this hook needs network access on each run.
+
+# Hook order mirrors the pedantigo / smritea-cloud sequence:
+#   refresh dependency -> format -> vet -> lint -> build -> compile tests
+# pre-commit stops at the first failing hook, so format is enforced before lint.
+repos:
+  - repo: local
+    hooks:
+      - id: update-pedantigo
+        name: Refresh third_party/pedantigo (latest V2)
+        description: Force fetch + hard-reset third_party/pedantigo to the latest V2 and verify its module path
+        entry: make update-pedantigo
+        language: system
+        pass_filenames: false
+        files: '\.(go|mod|sum)$'
+
+      - id: go-fmt
+        name: gofmt (format, before lint)
+        description: Fail if any tracked Go file is not gofmt-formatted (run `make fmt` to fix)
+        entry: make fmt-check
+        language: system
+        pass_filenames: false
+        files: '\.go$'
+
+      - id: go-vet
+        name: go vet
+        entry: make vet
+        language: system
+        pass_filenames: false
+        files: '\.(go|mod|sum)$'
+
+      - id: golangci-lint
+        name: golangci-lint
+        entry: make lint
+        language: system
+        pass_filenames: false
+        files: '\.(go|mod|sum)$'
+
+      - id: go-build
+        name: go build
+        entry: make build
+        language: system
+        pass_filenames: false
+        files: '\.(go|mod|sum)$'
+
+      - id: go-test-compile
+        name: compile tests
+        description: Compile all packages and _test.go benchmark files without running them
+        entry: make test-compile
+        language: system
+        pass_filenames: false
+        files: '\.(go|mod|sum)$'

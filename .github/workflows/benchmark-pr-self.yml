@@ -28,7 +28,7 @@ jobs:
       - name: Clone pedantigo (main)
         run: |
           mkdir -p third_party
-          git clone --depth 1 https://github.com/SmrutAI/pedantigo.git third_party/pedantigo
+          git clone --depth 1 https://github.com/Pedantigo/pedantigo.git third_party/pedantigo
 
       - name: Run benchmarks
         run: |

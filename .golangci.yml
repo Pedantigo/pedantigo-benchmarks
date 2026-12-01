@@ -1,0 +1,48 @@
+# golangci-lint configuration for pedantigo-benchmarks (v2 format)
+#
+# Run: golangci-lint run ./...  (or: make lint)
+#
+# This is a benchmark harness that deliberately contains repetitive, comparable
+# code across many validation libraries, so the strict style/complexity/doc
+# linters used in the pedantigo library itself are intentionally NOT enabled
+# here. The focus is correctness: catching real bugs and dead/broken code early.
+
+version: "2"
+
+linters:
+  default: none
+  enable:
+    - govet
+    - staticcheck
+    - unused
+    - errcheck
+    - ineffassign
+    - misspell
+  exclusions:
+    presets:
+      - comments
+      - std-error-handling
+    paths:
+      - third_party
+      - vendor
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - pedantigo-benchmarks
+  exclusions:
+    paths:
+      - third_party
+      - vendor
+
+run:
+  timeout: 5m
+  tests: true

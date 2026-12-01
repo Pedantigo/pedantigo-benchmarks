@@ -107,6 +107,6 @@ jobs:
         uses: peter-evans/repository-dispatch@v3
         with:
           token: ${{ secrets.DOCS_TRIGGER_TOKEN }}
-          repository: SmrutAI/pedantigo-docs
+          repository: Pedantigo/pedantigo-docs
           event-type: benchmarks-updated
           client-payload: '{"version": "${{ github.event.client_payload.version }}"}'

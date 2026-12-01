@@ -7,7 +7,7 @@ title: Benchmarks
 
 Generated: 2026-12-01 12:37:45 UTC
 
-If you're interested in diving deeper, check out our [benchmark repository](https://github.com/smrutAI/pedantigo-benchmarks).
+If you're interested in diving deeper, check out our [benchmark repository](https://github.com/Pedantigo/pedantigo-benchmarks).
 
 ## Library Notes
 

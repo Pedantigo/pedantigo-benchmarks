@@ -1,6 +1,6 @@
 # Pedantigo Benchmarks
 
-Performance benchmarks comparing [Pedantigo](https://github.com/SmrutAI/pedantigo) against other Go validation libraries.
+Performance benchmarks comparing [Pedantigo](https://github.com/Pedantigo/pedantigo) against other Go validation libraries.
 
 **View the formatted results at [pedantigo.dev/docs/benchmarks](https://pedantigo.dev/docs/benchmarks)**
 

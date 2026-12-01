@@ -46,14 +46,14 @@ func Benchmark_Huma_JSONValidate_Simple(b *testing.B) {
 
 	// warm
 	var parsed any
-	json.Unmarshal(ValidUserJSON, &parsed)
+	_ = json.Unmarshal(ValidUserJSON, &parsed)
 	huma.Validate(registry, schema, pb, huma.ModeWriteToServer, parsed, res)
 
 	b.ResetTimer()
 	b.ReportAllocs()
 	for i := 0; i < b.N; i++ {
 		var p any
-		json.Unmarshal(ValidUserJSON, &p)
+		_ = json.Unmarshal(ValidUserJSON, &p)
 		res.Reset()
 		pb.Reset()
 		huma.Validate(registry, schema, pb, huma.ModeWriteToServer, p, res)
@@ -71,14 +71,14 @@ func Benchmark_Huma_JSONValidate_Complex(b *testing.B) {
 
 	// warm
 	var parsed any
-	json.Unmarshal(ValidOrderJSON, &parsed)
+	_ = json.Unmarshal(ValidOrderJSON, &parsed)
 	huma.Validate(registry, schema, pb, huma.ModeWriteToServer, parsed, res)
 
 	b.ResetTimer()
 	b.ReportAllocs()
 	for i := 0; i < b.N; i++ {
 		var p any
-		json.Unmarshal(ValidOrderJSON, &p)
+		_ = json.Unmarshal(ValidOrderJSON, &p)
 		res.Reset()
 		pb.Reset()
 		huma.Validate(registry, schema, pb, huma.ModeWriteToServer, p, res)

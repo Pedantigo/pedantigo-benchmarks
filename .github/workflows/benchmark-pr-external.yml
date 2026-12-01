@@ -29,7 +29,7 @@ jobs:
           BRANCH: ${{ github.event.client_payload.branch }}
         run: |
           mkdir -p third_party
-          git clone --depth 1 --branch "$BRANCH" https://github.com/SmrutAI/pedantigo.git third_party/pedantigo
+          git clone --depth 1 --branch "$BRANCH" https://github.com/Pedantigo/pedantigo.git third_party/pedantigo
 
       - name: Run benchmarks
         run: |
@@ -41,7 +41,7 @@ jobs:
         with:
           GITHUB_TOKEN: ${{ secrets.PEDANTIGO_PR_TOKEN }}
           header: benchmark-results
-          owner: SmrutAI
+          owner: Pedantigo
           repo: pedantigo
           number: ${{ github.event.client_payload.pr_number }}
           path: BENCHMARK_PR.md
