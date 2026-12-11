@@ -6,7 +6,7 @@ description: Benchmark results comparing Pedantigo with other Go validation libr
 
 # Benchmark Results
 
-Generated: 2026-12-02 21:45:28 UTC
+Generated: 2026-12-11 04:52:28 UTC
 
 If you're interested in diving deeper, check out our [benchmark repository](https://github.com/Pedantigo/pedantigo-benchmarks).
 
@@ -71,56 +71,56 @@ _Validate existing struct (no JSON parsing)_
 
 | Struct | Pedantigo | Playground | Ozzo | Huma | Godantic | Godasse |
 |--------|--------|--------|--------|--------|--------|--------|
-| Simple | 1.10 µs (10 allocs) | 1.72 µs (7 allocs) | 9.29 µs (43 allocs) | unsupported | 4.39 µs (48 allocs) | unsupported |
-| Complex | 1.94 µs (15 allocs) | 2.70 µs (9 allocs) | 8.98 µs (139 allocs) | unsupported | 10.30 µs (120 allocs) | unsupported |
-| Large | 1.20 µs (22 allocs) | 1.38 µs (3 allocs) | 34.56 µs (254 allocs) | unsupported | 10.46 µs (126 allocs) | unsupported |
+| Simple | 1.48 µs (10 allocs) | 2.16 µs (7 allocs) | 12.88 µs (43 allocs) | unsupported | 6.07 µs (48 allocs) | unsupported |
+| Complex | 2.62 µs (15 allocs) | 4.01 µs (9 allocs) | 12.45 µs (139 allocs) | unsupported | 14.42 µs (120 allocs) | unsupported |
+| Large | 1.68 µs (22 allocs) | 1.85 µs (3 allocs) | 47.12 µs (254 allocs) | unsupported | 14.93 µs (126 allocs) | unsupported |
 
 ## JSONValidate
 _JSON bytes → struct, then a separate validate step_
 
 | Struct | Pedantigo | Playground | Ozzo | Huma | Godantic | Godasse |
 |--------|--------|--------|--------|--------|--------|--------|
-| Simple | 2.71 µs (19 allocs) | 3.36 µs (16 allocs) | unsupported | 2.73 µs (26 allocs) | unsupported | unsupported |
-| Complex | 7.73 µs (39 allocs) | 8.59 µs (33 allocs) | unsupported | 8.04 µs (78 allocs) | unsupported | unsupported |
+| Simple | 3.52 µs (19 allocs) | 4.28 µs (16 allocs) | unsupported | 3.58 µs (26 allocs) | unsupported | unsupported |
+| Complex | 10.47 µs (39 allocs) | 11.13 µs (33 allocs) | unsupported | 10.65 µs (78 allocs) | unsupported | unsupported |
 
 ## Marshal
 _Validate + JSON marshal_
 
 | Struct | Pedantigo | Playground | Ozzo | Huma | Godantic | Godasse |
 |--------|--------|--------|--------|--------|--------|--------|
-| Simple | 1.46 µs (11 allocs) | 2.14 µs (9 allocs) | unsupported | unsupported | unsupported | unsupported |
+| Simple | 1.96 µs (11 allocs) | 2.72 µs (9 allocs) | unsupported | unsupported | unsupported | unsupported |
 
 ## Unmarshal
 _JSON bytes → validated struct in a single call_
 
 | Struct | Pedantigo | Playground | Ozzo | Huma | Godantic | Godasse |
 |--------|--------|--------|--------|--------|--------|--------|
-| Simple | 3.95 µs (41 allocs) | unsupported | unsupported | unsupported | 8.92 µs (81 allocs) | 3.84 µs (42 allocs) |
-| Complex | 11.34 µs (122 allocs) | unsupported | unsupported | unsupported | 37.74 µs (285 allocs) | 12.58 µs (149 allocs) |
+| Simple | 5.12 µs (41 allocs) | unsupported | unsupported | unsupported | 11.77 µs (81 allocs) | 4.77 µs (42 allocs) |
+| Complex | 14.75 µs (122 allocs) | unsupported | unsupported | unsupported | 52.08 µs (285 allocs) | 16.99 µs (149 allocs) |
 
 ## New
 _Validator creation overhead_
 
 | Struct | Pedantigo | Playground | Ozzo | Huma | Godantic | Godasse |
 |--------|--------|--------|--------|--------|--------|--------|
-| Simple | 12.24 µs (121 allocs) | 12.42 µs (187 allocs) | unsupported | 23.34 µs (255 allocs) | 20.82 µs (305 allocs) | 5.03 µs (72 allocs) |
-| Complex | 35.41 µs (359 allocs) | unsupported | unsupported | 57.09 µs (515 allocs) | 5.69 µs (75 allocs) | 17.56 µs (243 allocs) |
+| Simple | 18.36 µs (137 allocs) | 16.71 µs (187 allocs) | unsupported | 35.68 µs (255 allocs) | 27.30 µs (305 allocs) | 6.96 µs (72 allocs) |
+| Complex | 53.59 µs (389 allocs) | unsupported | unsupported | 76.19 µs (515 allocs) | 7.50 µs (75 allocs) | 24.00 µs (243 allocs) |
 
 ## Schema
 _JSON Schema generation_
 
 | Struct | Pedantigo | Playground | Ozzo | Huma | Godantic | Godasse |
 |--------|--------|--------|--------|--------|--------|--------|
-| Uncached | 21.07 µs (219 allocs) | unsupported | unsupported | 23.41 µs (255 allocs) | unsupported | unsupported |
-| Cached | 15 ns (0 allocs) | unsupported | unsupported | 458 ns (6 allocs) | unsupported | unsupported |
+| Uncached | 30.37 µs (235 allocs) | unsupported | unsupported | 31.29 µs (255 allocs) | unsupported | unsupported |
+| Cached | 20 ns (0 allocs) | unsupported | unsupported | 666 ns (6 allocs) | unsupported | unsupported |
 
 ## OpenAPI
 _OpenAPI-compatible schema generation_
 
 | Struct | Pedantigo | Playground | Ozzo | Huma | Godantic | Godasse |
 |--------|--------|--------|--------|--------|--------|--------|
-| Uncached | 21.56 µs (221 allocs) | unsupported | unsupported | 23.25 µs (255 allocs) | unsupported | unsupported |
-| Cached | 15 ns (0 allocs) | unsupported | unsupported | 455 ns (6 allocs) | unsupported | unsupported |
+| Uncached | 31.39 µs (237 allocs) | unsupported | unsupported | 31.29 µs (255 allocs) | unsupported | unsupported |
+| Cached | 20 ns (0 allocs) | unsupported | unsupported | 742 ns (6 allocs) | unsupported | unsupported |
 
 ---
 
@@ -130,32 +130,32 @@ _OpenAPI-compatible schema generation_
 
 | Library | ns/op | allocs | vs Pedantigo |
 |---------|-------|--------|-------------|
-| Pedantigo | 1.10 µs | 10 | baseline |
-| Playground | 1.72 µs | 7 | 1.57x slower |
-| Ozzo | 9.29 µs | 43 | 8.48x slower |
+| Pedantigo | 1.48 µs | 10 | baseline |
+| Playground | 2.16 µs | 7 | 1.46x slower |
+| Ozzo | 12.88 µs | 43 | 8.69x slower |
 | Huma | - | - | - |
-| Godantic | 4.39 µs | 48 | 4.00x slower |
+| Godantic | 6.07 µs | 48 | 4.10x slower |
 | Godasse | - | - | - |
 
 ### Validate_Complex (nested structs)
 
 | Library | ns/op | allocs | vs Pedantigo |
 |---------|-------|--------|-------------|
-| Pedantigo | 1.94 µs | 15 | baseline |
-| Playground | 2.70 µs | 9 | 1.40x slower |
-| Ozzo | 8.98 µs | 139 | 4.64x slower |
+| Pedantigo | 2.62 µs | 15 | baseline |
+| Playground | 4.01 µs | 9 | 1.53x slower |
+| Ozzo | 12.45 µs | 139 | 4.75x slower |
 | Huma | - | - | - |
-| Godantic | 10.30 µs | 120 | 5.32x slower |
+| Godantic | 14.42 µs | 120 | 5.50x slower |
 | Godasse | - | - | - |
 
 ### JSONValidate_Simple (JSON → struct, then validate)
 
 | Library | ns/op | allocs | vs Pedantigo |
 |---------|-------|--------|-------------|
-| Pedantigo | 2.71 µs | 19 | baseline |
-| Playground | 3.36 µs | 16 | 1.24x slower |
+| Pedantigo | 3.52 µs | 19 | baseline |
+| Playground | 4.28 µs | 16 | 1.22x slower |
 | Ozzo | - | - | - |
-| Huma | 2.73 µs | 26 | 1.01x slower |
+| Huma | 3.58 µs | 26 | 1.02x slower |
 | Godantic | - | - | - |
 | Godasse | - | - | - |
 
@@ -163,10 +163,10 @@ _OpenAPI-compatible schema generation_
 
 | Library | ns/op | allocs | vs Pedantigo |
 |---------|-------|--------|-------------|
-| Pedantigo | 7.73 µs | 39 | baseline |
-| Playground | 8.59 µs | 33 | 1.11x slower |
+| Pedantigo | 10.47 µs | 39 | baseline |
+| Playground | 11.13 µs | 33 | 1.06x slower |
 | Ozzo | - | - | - |
-| Huma | 8.04 µs | 78 | 1.04x slower |
+| Huma | 10.65 µs | 78 | 1.02x slower |
 | Godantic | - | - | - |
 | Godasse | - | - | - |
 
@@ -174,32 +174,32 @@ _OpenAPI-compatible schema generation_
 
 | Library | ns/op | allocs | vs Pedantigo |
 |---------|-------|--------|-------------|
-| Pedantigo | 3.95 µs | 41 | baseline |
+| Pedantigo | 5.12 µs | 41 | baseline |
 | Playground | - | - | - |
 | Ozzo | - | - | - |
 | Huma | - | - | - |
-| Godantic | 8.92 µs | 81 | 2.26x slower |
-| Godasse | 3.84 µs | 42 | 1.03x faster |
+| Godantic | 11.77 µs | 81 | 2.30x slower |
+| Godasse | 4.77 µs | 42 | 1.07x faster |
 
 ### Unmarshal_Complex (nested JSON, single call)
 
 | Library | ns/op | allocs | vs Pedantigo |
 |---------|-------|--------|-------------|
-| Pedantigo | 11.34 µs | 122 | baseline |
+| Pedantigo | 14.75 µs | 122 | baseline |
 | Playground | - | - | - |
 | Ozzo | - | - | - |
 | Huma | - | - | - |
-| Godantic | 37.74 µs | 285 | 3.33x slower |
-| Godasse | 12.58 µs | 149 | 1.11x slower |
+| Godantic | 52.08 µs | 285 | 3.53x slower |
+| Godasse | 16.99 µs | 149 | 1.15x slower |
 
 ### Schema_Uncached (first-time generation)
 
 | Library | ns/op | allocs | vs Pedantigo |
 |---------|-------|--------|-------------|
-| Pedantigo | 21.07 µs | 219 | baseline |
+| Pedantigo | 30.37 µs | 235 | baseline |
 | Playground | - | - | - |
 | Ozzo | - | - | - |
-| Huma | 23.41 µs | 255 | 1.11x slower |
+| Huma | 31.29 µs | 255 | 1.03x slower |
 | Godantic | - | - | - |
 | Godasse | - | - | - |
 
@@ -207,10 +207,10 @@ _OpenAPI-compatible schema generation_
 
 | Library | ns/op | allocs | vs Pedantigo |
 |---------|-------|--------|-------------|
-| Pedantigo | 15 ns | 0 | baseline |
+| Pedantigo | 20 ns | 0 | baseline |
 | Playground | - | - | - |
 | Ozzo | - | - | - |
-| Huma | 458 ns | 6 | 30.86x slower |
+| Huma | 666 ns | 6 | 33.64x slower |
 | Godantic | - | - | - |
 | Godasse | - | - | - |
 
